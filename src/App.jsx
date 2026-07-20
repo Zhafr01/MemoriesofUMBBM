@@ -1,0 +1,128 @@
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import IntroAnimation from './components/IntroAnimation';
+import Navbar from './components/Navbar';
+import AudioPlayer from './components/AudioPlayer';
+import Home from './pages/Home';
+import GroupMenu from './pages/GroupMenu';
+import ProkerGallery from './pages/ProkerGallery';
+import FunMoments from './pages/FunMoments';
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+};
+
+function AppContent() {
+  const [showIntro, setShowIntro] = useState(true);
+  const audioRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const hasSeenIntro = sessionStorage.getItem('hasSeenIntro');
+    if (hasSeenIntro) setShowIntro(false);
+  }, []);
+
+  // Called as early as possible — during intro or on first interaction
+  const startMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || isPlaying) return;
+
+    // Attempt 1: Direct play (works if user arrived via clicked link)
+    audio.play()
+      .then(() => setIsPlaying(true))
+      .catch(() => {
+        // Attempt 2: Muted → unmute trick
+        audio.muted = true;
+        audio.play()
+          .then(() => {
+            audio.muted = false;
+            setIsPlaying(true);
+          })
+          .catch(() => {
+            // Chrome hard-blocked — register for next user gesture
+            const onGesture = () => {
+              audio.muted = false;
+              audio.play().then(() => setIsPlaying(true)).catch(() => {});
+              ['pointerdown', 'keydown', 'touchstart'].forEach(e =>
+                document.removeEventListener(e, onGesture)
+              );
+            };
+            ['pointerdown', 'keydown', 'touchstart'].forEach(e =>
+              document.addEventListener(e, onGesture, { once: true })
+            );
+          });
+      });
+  }, [isPlaying]);
+
+  // Try to start music immediately on page load — the navigation click that brought
+  // the user here counts as a user gesture in Chrome, so this often works right away.
+  useEffect(() => {
+    startMusic();
+  }, [startMusic]);
+
+  const handleIntroComplete = () => {
+    sessionStorage.setItem('hasSeenIntro', 'true');
+    setShowIntro(false);
+    // Also try to start music when intro ends (another attempt)
+    startMusic();
+  };
+
+  const togglePlay = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      audio.muted = false;
+      audio.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  };
+
+  return (
+    <>
+      <ScrollToTop />
+
+      {/* Hidden shared audio element — controlled from App level */}
+      <audio
+        ref={audioRef}
+        src="/나비소녀 Don't Go - EXO.mp3"
+        loop
+        preload="auto"
+      />
+
+      {/* Intro overlay */}
+      <AnimatePresence>
+        {showIntro && <IntroAnimation onComplete={handleIntroComplete} />}
+      </AnimatePresence>
+
+      {/* Main content */}
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/:groupId" element={<GroupMenu />} />
+        <Route path="/:groupId/proker" element={<ProkerGallery />} />
+        <Route path="/:groupId/fun-moment" element={<FunMoments />} />
+      </Routes>
+      <footer className="site-footer">
+        <p>Made With ❤️ By CO PDD Kalian (Zhafier)</p>
+      </footer>
+
+      {/* Player UI — just controls, audio managed above */}
+      <AudioPlayer audioRef={audioRef} isPlaying={isPlaying} onToggle={togglePlay} />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppContent />
+    </Router>
+  );
+}
+
+export default App;
