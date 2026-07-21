@@ -2,13 +2,15 @@
 // photos: array of 3 images that cycle on hover
 // Ganti path foto dengan foto asli masing-masing anggota
 
-const p1 = '/images/member_portrait_1_1784564705101.jpg';
-const p2 = '/images/member_portrait_2_1784564717455.jpg';
-const p3 = '/images/group_photo_1_1784564683384.jpg';
+const BASE = import.meta.env.BASE_URL;
+
+const p1 = `${BASE}images/member_portrait_1_1784564705101.jpg`;
+const p2 = `${BASE}images/member_portrait_2_1784564717455.jpg`;
+const p3 = `${BASE}images/group_photo_1_1784564683384.jpg`;
 
 export const kelompok1 = {
   groupName: 'Kelompok 1',
-  groupPhoto: '/images/group_photo_1_1784564683384.jpg',
+  groupPhoto: `${BASE}images/group_photo_1_1784564683384.jpg`,
   members: [
     { id: 1,  name: 'Nama Anggota 1',  role: 'Ketua',       quote: 'Kenangan terbaik ada di Tlogosari.',    photos: [p1, p2, p3] },
     { id: 2,  name: 'Nama Anggota 2',  role: 'Wakil Ketua', quote: 'Setiap momen adalah cerita.',           photos: [p2, p1, p3] },
@@ -27,18 +29,18 @@ export const kelompok1 = {
     { id: 15, name: 'Nama Anggota 15', role: 'Anggota',     quote: 'Sukses untuk kita semua!',              photos: [p1, p3, p2] },
   ],
   funPhotos: [
-    '/images/group_photo_1_1784564683384.jpg',
-    '/images/sports_event_porseni_1784564695587.jpg',
-    '/images/group_photo_1_1784564683384.jpg',
-    '/images/sports_event_porseni_1784564695587.jpg',
-    '/images/group_photo_1_1784564683384.jpg',
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
+    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
+    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
   ],
 };
 
 // Member data for Kelompok 2 (16 anggota)
 export const kelompok2 = {
   groupName: 'Kelompok 2',
-  groupPhoto: '/images/group_photo_1_1784564683384.jpg',
+  groupPhoto: `${BASE}images/group_photo_1_1784564683384.jpg`,
   members: [
     { id: 1,  name: 'Nama Anggota 1',  role: 'Ketua',       quote: 'Tlogosari selalu di hatiku.',           photos: [p1, p2, p3] },
     { id: 2,  name: 'Nama Anggota 2',  role: 'Wakil Ketua', quote: 'Bersatu kita teguh.',                   photos: [p2, p1, p3] },
@@ -58,10 +60,10 @@ export const kelompok2 = {
     { id: 16, name: 'Nama Anggota 16', role: 'Anggota',     quote: 'Sampai jumpa di lain kesempatan.',      photos: [p2, p3, p1] },
   ],
   funPhotos: [
-    '/images/group_photo_1_1784564683384.jpg',
-    '/images/sports_event_porseni_1784564695587.jpg',
-    '/images/group_photo_1_1784564683384.jpg',
-    '/images/sports_event_porseni_1784564695587.jpg',
-    '/images/group_photo_1_1784564683384.jpg',
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
+    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
+    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
   ],
 };

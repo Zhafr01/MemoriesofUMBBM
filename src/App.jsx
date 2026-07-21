@@ -89,7 +89,7 @@ function AppContent() {
       {/* Hidden shared audio element — controlled from App level */}
       <audio
         ref={audioRef}
-        src="/나비소녀 Don't Go - EXO.mp3"
+        src={`${import.meta.env.BASE_URL}나비소녀 Don't Go - EXO.mp3`}
         loop
         preload="auto"
       />
@@ -119,7 +119,7 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <AppContent />
     </Router>
   );

@@ -1,19 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+const BASE = import.meta.env.BASE_URL;
+
 const cornerPhotos = [
-  { src: '/images/corner_photo_1_1784565295954.jpg', className: 'top-left' },
-  { src: '/images/corner_photo_2_1784565306038.jpg', className: 'top-right' },
-  { src: '/images/corner_photo_3_1784565316623.jpg', className: 'bottom-left' },
-  { src: '/images/corner_photo_4_1784565326535.jpg', className: 'bottom-right' },
+  { src: `${BASE}images/corner_photo_1_1784565295954.jpg`, className: 'top-left' },
+  { src: `${BASE}images/corner_photo_2_1784565306038.jpg`, className: 'top-right' },
+  { src: `${BASE}images/corner_photo_3_1784565316623.jpg`, className: 'bottom-left' },
+  { src: `${BASE}images/corner_photo_4_1784565326535.jpg`, className: 'bottom-right' },
 ];
 
 const porseniImages = [
-  '/images/sports_event_porseni_1784564695587.jpg',
-  '/images/group_photo_1_1784564683384.jpg',
-  '/images/sports_event_porseni_1784564695587.jpg',
-  '/images/group_photo_1_1784564683384.jpg',
-  '/images/sports_event_porseni_1784564695587.jpg',
+  `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+  `${BASE}images/group_photo_1_1784564683384.jpg`,
+  `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+  `${BASE}images/group_photo_1_1784564683384.jpg`,
+  `${BASE}images/sports_event_porseni_1784564695587.jpg`,
 ];
 
 const Home = () => {

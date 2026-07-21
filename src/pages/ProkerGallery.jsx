@@ -6,13 +6,14 @@ const ProkerGallery = () => {
   const { groupId } = useParams();
   const groupName = groupId === 'kelompok-1' ? 'Kelompok 1' : 'Kelompok 2';
 
+  const BASE = import.meta.env.BASE_URL;
   const photos = [
-    '/images/sports_event_porseni_1784564695587.jpg',
-    '/images/group_photo_1_1784564683384.jpg',
-    '/images/sports_event_porseni_1784564695587.jpg',
-    '/images/group_photo_1_1784564683384.jpg',
-    '/images/sports_event_porseni_1784564695587.jpg',
-    '/images/group_photo_1_1784564683384.jpg',
+    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
+    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
+    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+    `${BASE}images/group_photo_1_1784564683384.jpg`,
   ];
 
   return (

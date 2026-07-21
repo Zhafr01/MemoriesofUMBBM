@@ -107,7 +107,7 @@ const IntroAnimation = ({ onComplete }) => {
         {/* Photo — absolutely to the right of text, no border, no radius, pure foto */}
         {showPhoto && (
           <img
-            src="/zhafier.png"
+            src={`${import.meta.env.BASE_URL}zhafier.png`}
             alt="Zhafier"
             style={{
               position: 'absolute',
