@@ -96,7 +96,7 @@ function AppContent() {
 
       {/* Intro overlay */}
       <AnimatePresence>
-        {showIntro && <IntroAnimation onComplete={handleIntroComplete} />}
+        {showIntro && <IntroAnimation onComplete={handleIntroComplete} onStart={startMusic} />}
       </AnimatePresence>
 
       {/* Main content */}

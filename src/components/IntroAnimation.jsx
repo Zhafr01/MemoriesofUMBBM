@@ -8,11 +8,11 @@ const lines = [
 ];
 
 // phases: typing → (line1: show-photo → hide-photo) → clearing → typing → ... → done
-const IntroAnimation = ({ onComplete }) => {
+const IntroAnimation = ({ onComplete, onStart }) => {
   const [lineIndex, setLineIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
-  const [phase, setPhase] = useState('typing');
+  const [phase, setPhase] = useState('waiting');
   const [showPhoto, setShowPhoto] = useState(false);
   const onCompleteRef = useRef(onComplete);
 
@@ -26,6 +26,7 @@ const IntroAnimation = ({ onComplete }) => {
       onCompleteRef.current();
       return;
     }
+    if (phase === 'waiting') return;
 
     let timer;
 
@@ -86,40 +87,56 @@ const IntroAnimation = ({ onComplete }) => {
     ? 'clamp(1.2rem, 3vw, 2rem)'
     : 'clamp(2.5rem, 6vw, 5rem)';
 
+  const handleTap = () => {
+    if (phase === 'waiting') {
+      if (onStart) onStart();
+      setPhase('typing');
+    }
+  };
+
   return (
     <motion.div
       className="intro-screen"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8 }}
+      onClick={handleTap}
+      style={{ cursor: phase === 'waiting' ? 'pointer' : 'default' }}
     >
-      {/* Wrapper: position:relative so photo can be absolute without shifting text */}
-      <div style={{ position: 'relative', display: 'inline-block' }}>
-        {/* Typing text — always centered, never moves */}
-        <div
-          className="intro-text"
-          style={{ fontSize, maxWidth: '800px' }}
-        >
-          {!isDone && displayedText}
-          {!isDone && <span className="intro-cursor" />}
+      {phase === 'waiting' ? (
+        <div className="tap-prompt">
+          <div className="tap-button glass">
+            <span className="pulse-text">👆 Tap / Klik Layar Untuk Membuka</span>
+          </div>
         </div>
+      ) : (
+        <div style={{ position: 'relative', display: 'inline-block' }}>
+          {/* Typing text — always centered, never moves */}
+          <div
+            className="intro-text"
+            style={{ fontSize, maxWidth: '800px' }}
+          >
+            {!isDone && displayedText}
+            {!isDone && <span className="intro-cursor" />}
+          </div>
 
-        {/* Photo — absolutely to the right of text, no border, no radius, pure foto */}
-        {showPhoto && (
-          <img
-            src={`${import.meta.env.BASE_URL}zhafier.png`}
-            alt="Zhafier"
-            style={{
-              position: 'absolute',
-              left: 'calc(100% + 24px)',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              width: '160px',
-              height: 'auto',
-            }}
-          />
-        )}
-      </div>
+          {/* Photo — absolutely to the right of text, no border, no radius, pure foto */}
+          {showPhoto && (
+            <img
+              src={`${import.meta.env.BASE_URL}zhafier.png`}
+              alt="Zhafier"
+              style={{
+                position: 'absolute',
+                left: 'calc(100% + 24px)',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                width: '160px',
+                height: 'auto',
+              }}
+            />
+          )}
+        </div>
+      )}
     </motion.div>
   );
 };

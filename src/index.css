@@ -183,6 +183,44 @@ img {
   51%, 100% { opacity: 0; }
 }
 
+.tap-prompt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tap-button {
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  color: #ffffff;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.tap-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.pulse-text {
+  display: inline-block;
+  animation: pulse-opacity 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-opacity {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
 /* ===== AUDIO PLAYER ===== */
 .audio-player {
   position: fixed;
