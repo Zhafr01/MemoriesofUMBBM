@@ -1,69 +1,73 @@
-// Member data for Kelompok 1 (15 anggota)
-// photos: array of 3 images that cycle on hover
-// Ganti path foto dengan foto asli masing-masing anggota
-
 const BASE = import.meta.env.BASE_URL;
 
-const p1 = `${BASE}images/member_portrait_1_1784564705101.jpg`;
-const p2 = `${BASE}images/member_portrait_2_1784564717455.jpg`;
-const p3 = `${BASE}images/group_photo_1_1784564683384.jpg`;
+// Helper function to create photo array
+const getPhotosK1 = (name) => [
+  `${BASE}images/foto_personal/Kelompok 1/${name} 1.jpg`,
+  `${BASE}images/foto_personal/Kelompok 1/${name} 2.jpg`,
+  `${BASE}images/foto_personal/Kelompok 1/${name} 3.jpg`
+];
+
+const getPhotosK2 = (name) => [
+  `${BASE}images/foto_personal/Kelompok 2/${name} 1.jpg`,
+  `${BASE}images/foto_personal/Kelompok 2/${name} 2.jpg`,
+  `${BASE}images/foto_personal/Kelompok 2/${name} 3.jpg`
+];
 
 export const kelompok1 = {
   groupName: 'Kelompok 1',
-  groupPhoto: `${BASE}images/group_photo_1_1784564683384.jpg`,
+  groupPhoto: `${BASE}images/Fotbar/fotbar kel 1 (1).jpg`,
   members: [
-    { id: 1,  name: 'Nama Anggota 1',  role: 'Ketua',       quote: 'Kenangan terbaik ada di Tlogosari.',    photos: [p1, p2, p3] },
-    { id: 2,  name: 'Nama Anggota 2',  role: 'Wakil Ketua', quote: 'Setiap momen adalah cerita.',           photos: [p2, p1, p3] },
-    { id: 3,  name: 'Nama Anggota 3',  role: 'Sekretaris',  quote: 'Tak terlupakan, tak tergantikan.',      photos: [p1, p3, p2] },
-    { id: 4,  name: 'Nama Anggota 4',  role: 'Bendahara',   quote: 'Bersama lebih indah.',                  photos: [p2, p3, p1] },
-    { id: 5,  name: 'Nama Anggota 5',  role: 'Anggota',     quote: 'KKN penuh warna dan cerita.',           photos: [p1, p2, p3] },
-    { id: 6,  name: 'Nama Anggota 6',  role: 'Anggota',     quote: 'Desa Tlogosari, rumah keduaku.',        photos: [p2, p1, p3] },
-    { id: 7,  name: 'Nama Anggota 7',  role: 'Anggota',     quote: 'Pengalaman tak ternilai.',              photos: [p1, p3, p2] },
-    { id: 8,  name: 'Nama Anggota 8',  role: 'Anggota',     quote: 'Satu hati, satu tujuan.',               photos: [p2, p3, p1] },
-    { id: 9,  name: 'Nama Anggota 9',  role: 'Anggota',     quote: 'Rindu masa-masa KKN.',                  photos: [p1, p2, p3] },
-    { id: 10, name: 'Nama Anggota 10', role: 'Anggota',     quote: 'Lelah tapi bahagia.',                   photos: [p2, p1, p3] },
-    { id: 11, name: 'Nama Anggota 11', role: 'Anggota',     quote: 'Dari kota ke desa, semua bermakna.',    photos: [p1, p3, p2] },
-    { id: 12, name: 'Nama Anggota 12', role: 'Anggota',     quote: 'Kenangan ini akan selalu hidup.',       photos: [p2, p3, p1] },
-    { id: 13, name: 'Nama Anggota 13', role: 'Anggota',     quote: 'Kerja keras, hati senang.',             photos: [p1, p2, p3] },
-    { id: 14, name: 'Nama Anggota 14', role: 'Anggota',     quote: 'Momen bersama tim terbaik.',            photos: [p2, p1, p3] },
-    { id: 15, name: 'Nama Anggota 15', role: 'Anggota',     quote: 'Sukses untuk kita semua!',              photos: [p1, p3, p2] },
+    { id: 1,  name: 'Ahmad',    role: 'Anggota', quote: 'Kenangan terbaik ada di Tlogosari.',    photos: getPhotosK1('ahmad') },
+    { id: 2,  name: 'Clarista', role: 'Anggota', quote: 'Setiap momen adalah cerita.',           photos: getPhotosK1('clarista') },
+    { id: 3,  name: 'Elisa',    role: 'Anggota', quote: 'Tak terlupakan, tak tergantikan.',      photos: getPhotosK1('elisa') },
+    { id: 4,  name: 'Fahmi',    role: 'Anggota', quote: 'Bersama lebih indah.',                  photos: getPhotosK1('fahmi') },
+    { id: 5,  name: 'Farhan',   role: 'Anggota', quote: 'KKN penuh warna dan cerita.',           photos: getPhotosK1('farhan') },
+    { id: 6,  name: 'Fatma',    role: 'Anggota', quote: 'Desa Tlogosari, rumah keduaku.',        photos: getPhotosK1('fatma') },
+    { id: 7,  name: 'Feny',     role: 'Anggota', quote: 'Pengalaman tak ternilai.',              photos: getPhotosK1('feny') },
+    { id: 8,  name: 'Hania',    role: 'Anggota', quote: 'Satu hati, satu tujuan.',               photos: getPhotosK1('hania') },
+    { id: 9,  name: 'Hikam',    role: 'Anggota', quote: 'Rindu masa-masa KKN.',                  photos: getPhotosK1('hikam') },
+    { id: 10, name: 'Kevin',    role: 'Anggota', quote: 'Lelah tapi bahagia.',                   photos: getPhotosK1('kevin') },
+    { id: 11, name: 'Micha',    role: 'Anggota', quote: 'Dari kota ke desa, semua bermakna.',    photos: getPhotosK1('micha') },
+    { id: 12, name: 'Nabila',   role: 'Anggota', quote: 'Kenangan ini akan selalu hidup.',       photos: getPhotosK1('nabila') },
+    { id: 13, name: 'Risa',     role: 'Anggota', quote: 'Kerja keras, hati senang.',             photos: getPhotosK1('risa') },
+    { id: 14, name: 'Rosita',   role: 'Anggota', quote: 'Momen bersama tim terbaik.',            photos: getPhotosK1('rosita') },
+    { id: 15, name: 'Tatia',    role: 'Anggota', quote: 'Sukses untuk kita semua!',              photos: getPhotosK1('tatia') },
   ],
   funPhotos: [
-    `${BASE}images/group_photo_1_1784564683384.jpg`,
-    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
-    `${BASE}images/group_photo_1_1784564683384.jpg`,
-    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
-    `${BASE}images/group_photo_1_1784564683384.jpg`,
+    `${BASE}images/Fotbar/fotbar kel 1 (1).jpg`,
+    `${BASE}images/Fotbar/fotbar kel 1 (2).jpg`,
+    `${BASE}images/Fotbar/fotbar kel 1 (3).jpg`,
+    `${BASE}images/Fotbar/fotbar kel 1 (4).jpg`,
+    `${BASE}images/Fotbar/fotbar kel 1 (5).jpg`,
   ],
 };
 
-// Member data for Kelompok 2 (16 anggota)
 export const kelompok2 = {
   groupName: 'Kelompok 2',
-  groupPhoto: `${BASE}images/group_photo_1_1784564683384.jpg`,
+  groupPhoto: `${BASE}images/Fotbar/fotbar kel 2 (1).jpg`,
   members: [
-    { id: 1,  name: 'Nama Anggota 1',  role: 'Ketua',       quote: 'Tlogosari selalu di hatiku.',           photos: [p1, p2, p3] },
-    { id: 2,  name: 'Nama Anggota 2',  role: 'Wakil Ketua', quote: 'Bersatu kita teguh.',                   photos: [p2, p1, p3] },
-    { id: 3,  name: 'Nama Anggota 3',  role: 'Sekretaris',  quote: 'Setiap hari ada pelajaran baru.',       photos: [p1, p3, p2] },
-    { id: 4,  name: 'Nama Anggota 4',  role: 'Bendahara',   quote: 'Uang habis, kenangan tak habis.',       photos: [p2, p3, p1] },
-    { id: 5,  name: 'Nama Anggota 5',  role: 'Anggota',     quote: 'Pengabdian dari hati.',                 photos: [p1, p2, p3] },
-    { id: 6,  name: 'Nama Anggota 6',  role: 'Anggota',     quote: 'Teman KKN, sahabat selamanya.',         photos: [p2, p1, p3] },
-    { id: 7,  name: 'Nama Anggota 7',  role: 'Anggota',     quote: 'Senyum warga adalah upahku.',           photos: [p1, p3, p2] },
-    { id: 8,  name: 'Nama Anggota 8',  role: 'Anggota',     quote: 'Indah saat dilalui bersama.',           photos: [p2, p3, p1] },
-    { id: 9,  name: 'Nama Anggota 9',  role: 'Anggota',     quote: 'Dari desa kami belajar.',               photos: [p1, p2, p3] },
-    { id: 10, name: 'Nama Anggota 10', role: 'Anggota',     quote: 'Kerja ikhlas, berkah melimpah.',        photos: [p2, p1, p3] },
-    { id: 11, name: 'Nama Anggota 11', role: 'Anggota',     quote: 'Masa KKN tak kan terlupa.',             photos: [p1, p3, p2] },
-    { id: 12, name: 'Nama Anggota 12', role: 'Anggota',     quote: 'Satu keluarga, satu kelompok.',         photos: [p2, p3, p1] },
-    { id: 13, name: 'Nama Anggota 13', role: 'Anggota',     quote: 'Capek? Iya. Menyesal? Tidak.',          photos: [p1, p2, p3] },
-    { id: 14, name: 'Nama Anggota 14', role: 'Anggota',     quote: 'Bangga bisa mengabdi di sini.',         photos: [p2, p1, p3] },
-    { id: 15, name: 'Nama Anggota 15', role: 'Anggota',     quote: 'Terima kasih Tlogosari!',               photos: [p1, p3, p2] },
-    { id: 16, name: 'Nama Anggota 16', role: 'Anggota',     quote: 'Sampai jumpa di lain kesempatan.',      photos: [p2, p3, p1] },
+    { id: 1,  name: 'Sevia',   role: 'Anggota', quote: 'Tlogosari selalu di hatiku.',           photos: getPhotosK2('Sevia') },
+    { id: 2,  name: 'Amirul',  role: 'Anggota', quote: 'Bersatu kita teguh.',                   photos: getPhotosK2('amirul') },
+    { id: 3,  name: 'Aulia',   role: 'Anggota', quote: 'Setiap hari ada pelajaran baru.',       photos: getPhotosK2('aulia') },
+    { id: 4,  name: 'Gideon',  role: 'Anggota', quote: 'Uang habis, kenangan tak habis.',       photos: getPhotosK2('gideon') },
+    { id: 5,  name: 'Hanan',   role: 'Anggota', quote: 'Pengabdian dari hati.',                 photos: getPhotosK2('hanan') },
+    { id: 6,  name: 'Jihan',   role: 'Anggota', quote: 'Teman KKN, sahabat selamanya.',         photos: getPhotosK2('jihan') },
+    { id: 7,  name: 'Khoirul', role: 'Anggota', quote: 'Senyum warga adalah upahku.',           photos: getPhotosK2('khoirul') },
+    { id: 8,  name: 'Kia',     role: 'Anggota', quote: 'Indah saat dilalui bersama.',           photos: getPhotosK2('kia') },
+    { id: 9,  name: 'Melly',   role: 'Anggota', quote: 'Dari desa kami belajar.',               photos: getPhotosK2('melly') },
+    { id: 10, name: 'Nana',    role: 'Anggota', quote: 'Kerja ikhlas, berkah melimpah.',        photos: getPhotosK2('nana') },
+    { id: 11, name: 'Rani',    role: 'Anggota', quote: 'Masa KKN tak kan terlupa.',             photos: getPhotosK2('rani') },
+    { id: 12, name: 'Regita',  role: 'Anggota', quote: 'Satu keluarga, satu kelompok.',         photos: getPhotosK2('regita') },
+    { id: 13, name: 'Sashi',   role: 'Anggota', quote: 'Capek? Iya. Menyesal? Tidak.',          photos: getPhotosK2('sashi') },
+    { id: 14, name: 'Terry',   role: 'Anggota', quote: 'Bangga bisa mengabdi di sini.',         photos: getPhotosK2('terry') },
+    { id: 15, name: 'Tian',    role: 'Anggota', quote: 'Terima kasih Tlogosari!',               photos: getPhotosK2('tian') },
+    { id: 16, name: 'Zhafier', role: 'Anggota', quote: 'Sampai jumpa di lain kesempatan.',      photos: getPhotosK2('zhafier') },
   ],
   funPhotos: [
-    `${BASE}images/group_photo_1_1784564683384.jpg`,
-    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
-    `${BASE}images/group_photo_1_1784564683384.jpg`,
-    `${BASE}images/sports_event_porseni_1784564695587.jpg`,
-    `${BASE}images/group_photo_1_1784564683384.jpg`,
+    `${BASE}images/Fotbar/fotbar kel 2 (1).jpg`,
+    `${BASE}images/Fotbar/fotbar kel 2 (2).jpg`,
+    `${BASE}images/Fotbar/fotbar kel 2 (3).jpg`,
+    `${BASE}images/Fotbar/fotbar kel 2 (4).jpg`,
+    `${BASE}images/Fotbar/fotbar kel 2 (5).jpg`,
   ],
 };

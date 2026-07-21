@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 const BASE = import.meta.env.BASE_URL;
 
 const cornerPhotos = [
-  { src: `${BASE}images/corner_photo_1_1784565295954.jpg`, className: 'top-left' },
-  { src: `${BASE}images/corner_photo_2_1784565306038.jpg`, className: 'top-right' },
-  { src: `${BASE}images/corner_photo_3_1784565316623.jpg`, className: 'bottom-left' },
-  { src: `${BASE}images/corner_photo_4_1784565326535.jpg`, className: 'bottom-right' },
+  { src: `${BASE}images/Fotbar/fotbar cewe.jpg`, className: 'top-left' },
+  { src: `${BASE}images/Fotbar/fotbar laki laki.jpg`, className: 'top-right' },
+  { src: `${BASE}images/Fotbar/fotbar keseluruhan 1.jpg`, className: 'bottom-left' },
+  { src: `${BASE}images/Fotbar/fotbar keseluruhan 2.jpg`, className: 'bottom-right' },
 ];
 
 const porseniImages = [
