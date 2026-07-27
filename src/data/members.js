@@ -66,12 +66,15 @@ export const kelompok1 = {
   funPhotos: [
     `${BASE}images/fun_moment/kelompok-1/fun-1.jpg`,
     `${BASE}images/fun_moment/kelompok-1/fun-2.jpg`,
-    `${BASE}images/fun_moment/kelompok-1/fun-3.jpg`,
-    `${BASE}images/fun_moment/kelompok-1/fun-4.jpg`,
+    `${BASE}images/fun_moment/kelompok-1/fun-3.jpeg`,
+    `${BASE}images/fun_moment/kelompok-1/fun-4.jpeg`,
     `${BASE}images/fun_moment/kelompok-1/fun-5.jpg`,
     `${BASE}images/fun_moment/kelompok-1/fun-6.jpg`,
     `${BASE}images/fun_moment/kelompok-1/fun-7.jpg`,
     `${BASE}images/fun_moment/kelompok-1/fun-8.jpg`,
+    `${BASE}images/fun_moment/kelompok-1/fun-9.jpeg`,
+    `${BASE}images/fun_moment/kelompok-1/fun-10.jpeg`,
+    `${BASE}images/fun_moment/kelompok-1/fun-11.jpeg`,
   ],
 };
 
@@ -117,5 +120,6 @@ export const kelompok2 = {
     `${BASE}images/fun_moment/kelompok-2/fun-4.jpg`,
     `${BASE}images/fun_moment/kelompok-2/fun-5.jpg`,
     `${BASE}images/fun_moment/kelompok-2/fun-6.jpg`,
+    `${BASE}images/fun_moment/kelompok-2/fun-7.jpeg`,
   ],
 };
