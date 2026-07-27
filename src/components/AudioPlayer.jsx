@@ -6,7 +6,7 @@ const AudioPlayer = ({ audioRef, isPlaying, onToggle }) => {
   return (
     <div className="audio-player" onClick={onToggle}>
       <div className={`audio-disc ${isPlaying ? 'spinning' : ''}`}>
-        <img src={`${import.meta.env.BASE_URL}images/sports_event_porseni_1784564695587.jpg`} alt="disc" />
+        <img src={`${import.meta.env.BASE_URL}Dont go.jpg`} alt="disc" />
       </div>
       <div className="audio-info">
         <span className="audio-title">Don't Go</span>

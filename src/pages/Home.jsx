@@ -1,40 +1,95 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const BASE = import.meta.env.BASE_URL;
 
-const cornerPhotos = [
-  { src: `${BASE}images/Fotbar/fotbar cewe.jpg`, className: 'top-left' },
-  { src: `${BASE}images/Fotbar/fotbar laki laki.jpg`, className: 'top-right' },
-  { src: `${BASE}images/Fotbar/fotbar keseluruhan 1.jpg`, className: 'bottom-left' },
-  { src: `${BASE}images/Fotbar/fotbar keseluruhan 2.jpg`, className: 'bottom-right' },
+const SECRET_WORD = 'sevia';
+
+const sidePhotos = [
+  { src: `${BASE}images/Fotbar/fotbar cewe.png`, side: 'left' },
+  { src: `${BASE}images/Fotbar/fotbar cowo.png`, side: 'left' },
+  { src: `${BASE}images/Fotbar/fotbar keseluruhan 1.png`, side: 'right' },
+  { src: `${BASE}images/Fotbar/fotbar keseluruhan 2.png`, side: 'right' },
 ];
 
 const porseniImages = [
-  `${BASE}images/sports_event_porseni_1784564695587.jpg`,
-  `${BASE}images/group_photo_1_1784564683384.jpg`,
-  `${BASE}images/sports_event_porseni_1784564695587.jpg`,
-  `${BASE}images/group_photo_1_1784564683384.jpg`,
-  `${BASE}images/sports_event_porseni_1784564695587.jpg`,
+  `${BASE}images/porseni/porseni-1.jpg`,
+  `${BASE}images/porseni/porseni-2.jpg`,
+  `${BASE}images/porseni/porseni-3.jpg`,
+  `${BASE}images/porseni/porseni-4.jpg`,
+  `${BASE}images/porseni/porseni-5.jpg`,
+  `${BASE}images/porseni/porseni-6.jpg`,
+  `${BASE}images/porseni/porseni-7.jpg`,
+  `${BASE}images/porseni/porseni-8.jpg`,
 ];
 
-const Home = () => {
+const Home = ({ onVideoPlay }) => {
+  useEffect(() => {
+    const handleBlur = () => {
+      setTimeout(() => {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+          if (onVideoPlay) onVideoPlay();
+        }
+      }, 50);
+    };
+    window.addEventListener('blur', handleBlur);
+    return () => window.removeEventListener('blur', handleBlur);
+  }, [onVideoPlay]);
+  const leftPhotos = sidePhotos.filter(p => p.side === 'left');
+  const rightPhotos = sidePhotos.filter(p => p.side === 'right');
+
+  const [buffer, setBuffer] = useState('');
+  const [showSecret, setShowSecret] = useState(false);
+  const [videoClicked, setVideoClicked] = useState(false);
+
+  const handleKey = useCallback((e) => {
+    // Ignore if user is typing in an actual input
+    if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+
+    const next = (buffer + e.key.toLowerCase()).slice(-SECRET_WORD.length);
+    setBuffer(next);
+
+    if (next === SECRET_WORD) {
+      setShowSecret(true);
+      setBuffer('');
+    }
+  }, [buffer]);
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [handleKey]);
+
   return (
-    <div className="homepage">
-      {/* Title Box with Corner Photos */}
+    <div className="homepage" style={{ backgroundImage: `url("${BASE}Gapura Tlogosari.jpg")` }}>
+
+      {/* Hero strip */}
       <motion.div
-        className="title-box glass"
+        className="hero-strip"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.3 }}
       >
-        {cornerPhotos.map((photo, i) => (
-          <div key={i} className={`corner-photo ${photo.className}`}>
-            <img src={photo.src} alt={`Corner ${i + 1}`} />
-          </div>
-        ))}
-        <h1>Memories of UMBBM</h1>
-        <h2>Desa Tlogosari 2026</h2>
+        <div className="hero-photos left-photos">
+          {leftPhotos.map((p, i) => (
+            <div key={i} className="hero-thumb">
+              <img src={p.src} alt={`Left ${i + 1}`} />
+            </div>
+          ))}
+        </div>
+
+        <div className="hero-title glass">
+          <h1>Memories of UMBBM</h1>
+          <h2>Desa Tlogosari 2026</h2>
+        </div>
+
+        <div className="hero-photos right-photos">
+          {rightPhotos.map((p, i) => (
+            <div key={i} className="hero-thumb">
+              <img src={p.src} alt={`Right ${i + 1}`} />
+            </div>
+          ))}
+        </div>
       </motion.div>
 
       {/* Porseni Slider */}
@@ -53,6 +108,91 @@ const Home = () => {
           ))}
         </div>
       </motion.div>
+
+      {/* After Movie Section */}
+      <motion.div
+        className="after-movie-section"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1 }}
+      >
+        <h2 className="section-title">✦ After Movie Keseluruhan</h2>
+        
+        <div className="after-movie-container glass" style={{ position: 'relative' }}>
+          {!videoClicked && (
+            <div 
+              style={{
+                position: 'absolute', inset: 0, zIndex: 10, cursor: 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                background: 'rgba(0,0,0,0.4)'
+              }}
+              onClick={() => {
+                setVideoClicked(true);
+                if (onVideoPlay) onVideoPlay();
+              }}
+            >
+              <div style={{
+                background: 'rgba(255,255,255,0.2)', padding: '15px 30px', 
+                borderRadius: '30px', color: 'white', fontWeight: 'bold', backdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255,255,255,0.3)', letterSpacing: '1px'
+              }}>
+                ▶ KLIK UNTUK AKSES VIDEO
+              </div>
+            </div>
+          )}
+          <iframe 
+            src="https://drive.google.com/file/d/17m9uoCM8UUf87PrdxQT7I1fRoi3itBQZ/preview" 
+            allow="autoplay"
+            allowFullScreen
+          ></iframe>
+        </div>
+
+        <div className="coming-soon-container">
+          <div className="coming-soon-box glass">
+            <h3>After Movie Kelompok 1</h3>
+            <div className="coming-soon-badge">COMING SOON</div>
+          </div>
+          <div className="coming-soon-box glass">
+            <h3>After Movie Kelompok 2</h3>
+            <div className="coming-soon-badge">COMING SOON</div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Secret message overlay */}
+      <AnimatePresence>
+        {showSecret && (
+          <motion.div
+            className="secret-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowSecret(false)}
+          >
+            <motion.div
+              className="secret-card glass"
+              initial={{ opacity: 0, scale: 0.7, y: 40 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 20 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="secret-heart">💌</div>
+              <p className="secret-message">Well Hello There pretty Girl <br />
+                Thank Sudah Menjadi PJ Proker Utama Yang Sangat Bertanggung Jawab <br />
+                Makasih Sudah Kuat Menjalani KKN Di Tlogosari <br />
+                Makasih Sudah Menambah Warna Hari Hariku Di Sana <br />
+                Thanks For All Of The Memories <br />
+                And I Kinda Like You &lt;3</p>
+              <p className="secret-from">— Developer</p>
+              <button className="secret-close" onClick={() => setShowSecret(false)}>
+                ✕
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

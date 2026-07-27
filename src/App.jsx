@@ -28,7 +28,7 @@ function AppContent() {
   // Called as early as possible — during intro or on first interaction
   const startMusic = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio || isPlaying) return;
+    if (!audio || !audio.paused) return; // Use native .paused instead of state
 
     // Attempt 1: Direct play (works if user arrived via clicked link)
     audio.play()
@@ -55,10 +55,9 @@ function AppContent() {
             );
           });
       });
-  }, [isPlaying]);
+  }, []);
 
-  // Try to start music immediately on page load — the navigation click that brought
-  // the user here counts as a user gesture in Chrome, so this often works right away.
+  // Try to start music immediately on page load
   useEffect(() => {
     startMusic();
   }, [startMusic]);
@@ -82,6 +81,14 @@ function AppContent() {
     }
   };
 
+  const pauseMusic = () => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  };
+
   return (
     <>
       <ScrollToTop />
@@ -102,7 +109,7 @@ function AppContent() {
       {/* Main content */}
       <Navbar />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home onVideoPlay={pauseMusic} />} />
         <Route path="/:groupId" element={<GroupMenu />} />
         <Route path="/:groupId/proker" element={<ProkerGallery />} />
         <Route path="/:groupId/fun-moment" element={<FunMoments />} />

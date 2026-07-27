@@ -3,13 +3,11 @@ import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { kelompok1, kelompok2 } from '../data/members';
 
-// Individual card with cycling photo on hover
-const BiodataCard = ({ member, index }) => {
+const BiodataCard = ({ member, index, isLast }) => {
   const [photoIndex, setPhotoIndex] = useState(0);
   const intervalRef = useRef(null);
 
   const handleMouseEnter = () => {
-    // Cycle through photos every 700ms while hovering
     intervalRef.current = setInterval(() => {
       setPhotoIndex(prev => (prev + 1) % member.photos.length);
     }, 700);
@@ -17,7 +15,7 @@ const BiodataCard = ({ member, index }) => {
 
   const handleMouseLeave = () => {
     clearInterval(intervalRef.current);
-    setPhotoIndex(0); // reset to first photo
+    setPhotoIndex(0);
   };
 
   return (
@@ -25,25 +23,28 @@ const BiodataCard = ({ member, index }) => {
       className="biodata-card"
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.4 + index * 0.08 }}
+      transition={{ duration: 0.6, delay: 0.4 + index * 0.06 }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      style={{ background: 'none', border: 'none', boxShadow: 'none' }}
+      style={isLast ? { gridColumn: 2 } : {}}
     >
-      {/* Photo — cycles on hover, no wrapper background */}
-      <div className="biodata-img-wrap" style={{ background: 'none' }}>
+      <div className="biodata-img-wrap">
         <img
           src={member.photos[photoIndex]}
           alt={member.name}
-          style={{ opacity: 1, position: 'relative', width: '100%', height: '100%', objectFit: 'cover' }}
         />
       </div>
 
-      {/* Info below photo */}
       <div className="biodata-info">
         <h3>{member.name}</h3>
-        <p className="role">{member.role}</p>
-        <p className="quote">"{member.quote}"</p>
+        <p className="full-name">{member.fullName}</p>
+        <p className="prodi">{member.prodi}</p>
+        <div className="biodata-tags">
+          <span className="tag-divisi">{member.divisi}</span>
+          {member.lahir !== '-' && (
+            <span className="tag-lahir">🎂 {member.lahir}</span>
+          )}
+        </div>
       </div>
     </motion.div>
   );
@@ -52,7 +53,7 @@ const BiodataCard = ({ member, index }) => {
 const FunMoments = () => {
   const { groupId } = useParams();
   const data = groupId === 'kelompok-1' ? kelompok1 : kelompok2;
-  const { groupName, groupPhoto, members, funPhotos } = data;
+  const { groupName, funPhotos, topPhotos, members } = data;
 
   return (
     <div className="fun-page">
@@ -65,21 +66,35 @@ const FunMoments = () => {
           Us and Our Fun Moment — {groupName}
         </motion.h1>
 
-        {/* Group Photo */}
-        <motion.div
-          className="group-photo-wrap glass"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          <img src={groupPhoto} alt={`Foto ${groupName}`} />
-        </motion.div>
+        {/* Group Photos — 1 tengah + 4 pojok */}
+        {(() => {
+          const positions = ['photo-center', 'photo-tl', 'photo-tr', 'photo-bl', 'photo-br'];
+          return (
+            <motion.div
+              className="group-photos-grid"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              {(topPhotos || funPhotos.slice(0, 5)).map((src, i) => (
+                <div key={i} className={`group-photo-item ${positions[i] || ''}`}>
+                  <img src={src} alt={`Foto ${groupName} ${i + 1}`} />
+                </div>
+              ))}
+            </motion.div>
+          );
+        })()}
 
-        {/* Biodata Cards — no background, cycling photos on hover */}
+        {/* Biodata Cards */}
         <h2 className="members-title">Anggota Kami ({members.length} orang)</h2>
         <div className="members-grid">
           {members.map((member, i) => (
-            <BiodataCard key={member.id} member={member} index={i} />
+            <BiodataCard
+              key={member.id}
+              member={member}
+              index={i}
+              isLast={i === members.length - 1 && members.length % 3 !== 0}
+            />
           ))}
         </div>
 
