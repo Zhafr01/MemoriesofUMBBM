@@ -1368,9 +1368,21 @@ img {
   }
 }
 
+.heart-full {
+  fill: #ff69b4;
+  opacity: 0;
+  filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+  animation: fade-in-heart 1s ease forwards 1.5s;
+}
+
+@keyframes fade-in-heart {
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes fill-heart {
   to {
-    fill: #ff69b4;
     stroke: #ff69b4;
     filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
   }
