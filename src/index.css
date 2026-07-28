@@ -1341,15 +1341,15 @@ img {
 }
 
 .animated-heart {
-  width: 150px;
-  height: 150px;
+  width: 90vmin;
+  height: 90vmin;
   overflow: visible;
 }
 
 .heart-line {
   fill: transparent;
   stroke: #ff69b4;
-  stroke-width: 0.5;
+  stroke-width: 0.25;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 100;
