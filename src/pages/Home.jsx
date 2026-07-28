@@ -5,7 +5,7 @@ const BASE = import.meta.env.BASE_URL;
 
 const SECRET_WORD = 'sevia';
 const SECRET_WORD_2 = 'sephia';
-const SECRET_WORD_3 = 'sevi';
+const SECRET_WORD_3 = 'special';
 
 const sidePhotos = [
   { src: `${BASE}images/Fotbar/fotbar cewe.png`, side: 'left' },
