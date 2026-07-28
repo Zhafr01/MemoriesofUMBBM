@@ -1212,6 +1212,8 @@ img {
   padding: 40px 30px;
   max-width: 600px;
   width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
   cursor: default;
   border-radius: var(--radius-lg);
   background: rgba(15, 15, 15, 0.9); /* Opaque dark background */

@@ -179,13 +179,39 @@ const Home = ({ onVideoPlay }) => {
               onClick={e => e.stopPropagation()}
             >
               <div className="secret-heart">💌</div>
-              <p className="secret-message">Well Hello There pretty Girl <br />
-                Thank Sudah Menjadi PJ Proker Utama Yang Sangat Bertanggung Jawab <br />
-                Makasih Sudah Kuat Menjalani KKN Di Tlogosari <br />
-                Makasih Sudah Menambah Warna Hari Hariku Di Sana <br />
-                Thanks For All Of The Memories <br />
-                And I Kinda Like You &lt;3</p>
-              <p className="secret-from">— Developer</p>
+              <p className="secret-message">
+                Hai Cantik <br />
+                Kurang Panjang Ya Kata Katanya <br />
+                Wkwkwk <br />
+                Well Kayak Yang Tadi <br />
+                Makasih Atas Semua Kerja Keras <br />
+                Dan Semua Memori Selama KKN <br />
+                Terima Kasih Sudah Menambah Warna Hidupku <br />
+                ANDDD I LIKE YOUUUUU &lt;3 <br />
+                Kalau Harus Di Spesifikasikan <br />
+                I Like Your Cute Smile <br />
+                Your Cheerful Personality <br />
+                Your Beautiful Eyes <br />
+                Your Long Hair <br />
+                Your Voice <br />
+                All The Things About You <br />
+                Jujur Ga Espek Bisa Sejauh Ini <br />
+                Awal Karena Sama Sama Suka Exo <br />
+                Yang Awalnya Agak Kecewa Karena Kukira Beda Server <br />
+                Eh Ternyata Kamu Sholat Jir Tb Tb WKWK <br />
+                Mungkin Klo Lagi Rame Aku Ga Akan Seberani Itu Ngomong Samamu <br />
+                Ga Kayak Di Chat <br />
+                Jujurr Aku Pemalu <br />
+                Pas KKN Kan Lebih Ke What I Could Do To Help You <br />
+                Daripada What Should I Say To you <br />
+                Yaaa <br />
+                Intinya <br />
+                Im Glad That I Get To Know You <br />
+                And Im Glad Sudah Dipamerin Juga Ke Penghuni Kamar Tengah <br />
+                Maybe Thats All <br />
+                Bye Sweetie Pie
+              </p>
+              <p className="secret-from">— Your Developer —</p>
               <button className="secret-close" onClick={() => setShowSecret(false)}>
                 ✕
               </button>
