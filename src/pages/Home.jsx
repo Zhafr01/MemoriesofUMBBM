@@ -250,7 +250,7 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
               pathLength="100"
               d="M 12 21.23 L 20.84 12.39 A 5.5 5.5 0 0 0 13.06 4.61 L 11.8 5.87" 
             />
-            <text x="12" y="11.5" textAnchor="middle" dominantBaseline="middle" className="cursive-text">for sevia</text>
+            <text x="12" y="10" textAnchor="middle" dominantBaseline="middle" className="cursive-text">for sevia</text>
           </svg>
         </div>
       )}
