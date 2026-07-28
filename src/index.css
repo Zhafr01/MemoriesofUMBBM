@@ -1343,6 +1343,9 @@ img {
 .animated-heart {
   width: 90vmin;
   height: 90vmin;
+  min-width: 90vmin;
+  min-height: 90vmin;
+  flex-shrink: 0;
   overflow: visible;
 }
 
@@ -1368,7 +1371,7 @@ img {
 @keyframes fill-heart {
   to {
     fill: #ff69b4;
-    stroke: transparent;
+    stroke: #ff69b4;
     filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
   }
 }
