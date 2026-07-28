@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap');
 
 /* ===== CSS VARIABLES ===== */
 :root {
@@ -1369,6 +1369,53 @@ img {
 }
 
 @keyframes fill-heart {
+  to {
+    fill: #ff69b4;
+    stroke: #ff69b4;
+    filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+  }
+}
+
+/* ===== CURSIVE ANIMATION OVERLAY ===== */
+.cursive-anim-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: overlay-fade-out 1s ease forwards 4s;
+}
+
+.animated-cursive {
+  width: 90vw;
+  height: 50vh;
+  overflow: visible;
+}
+
+.cursive-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 80px;
+  fill: transparent;
+  stroke: #ff69b4;
+  stroke-width: 1.5px;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: 
+    draw-text 3s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    fill-text 1s ease forwards 3s;
+}
+
+@keyframes draw-text {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fill-text {
   to {
     fill: #ff69b4;
     stroke: #ff69b4;

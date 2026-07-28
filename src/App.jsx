@@ -19,6 +19,28 @@ function AppContent() {
   const [showIntro, setShowIntro] = useState(true);
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [track, setTrack] = useState({
+    src: '나비소녀 Don\'t Go - EXO.mp3',
+    img: 'Dont go.jpg',
+    title: "Don't Go",
+    artist: "EXO"
+  });
+
+  const changeToSempurna = () => {
+    setTrack({
+      src: 'Sempurna - Andra and the backbone.mp3',
+      img: 'sempurna.jpeg',
+      title: "Sempurna",
+      artist: "Andra and the Backbone"
+    });
+  };
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio && track.src && !showIntro) {
+      audio.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  }, [track.src, showIntro]);
 
   useEffect(() => {
     const hasSeenIntro = sessionStorage.getItem('hasSeenIntro');
@@ -96,7 +118,7 @@ function AppContent() {
       {/* Hidden shared audio element — controlled from App level */}
       <audio
         ref={audioRef}
-        src={`${import.meta.env.BASE_URL}나비소녀 Don't Go - EXO.mp3`}
+        src={`${import.meta.env.BASE_URL}${track.src}`}
         loop
         preload="auto"
       />
@@ -109,7 +131,7 @@ function AppContent() {
       {/* Main content */}
       <Navbar />
       <Routes>
-        <Route path="/" element={<Home onVideoPlay={pauseMusic} />} />
+        <Route path="/" element={<Home onVideoPlay={pauseMusic} onSecretThree={changeToSempurna} />} />
         <Route path="/:groupId" element={<GroupMenu />} />
         <Route path="/:groupId/proker" element={<ProkerGallery />} />
         <Route path="/:groupId/fun-moment" element={<FunMoments />} />
@@ -119,7 +141,7 @@ function AppContent() {
       </footer>
 
       {/* Player UI — just controls, audio managed above */}
-      <AudioPlayer audioRef={audioRef} isPlaying={isPlaying} onToggle={togglePlay} />
+      <AudioPlayer audioRef={audioRef} isPlaying={isPlaying} onToggle={togglePlay} track={track} />
     </>
   );
 }

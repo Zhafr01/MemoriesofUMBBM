@@ -5,6 +5,7 @@ const BASE = import.meta.env.BASE_URL;
 
 const SECRET_WORD = 'sevia';
 const SECRET_WORD_2 = 'sephia';
+const SECRET_WORD_3 = 'sevi';
 
 const sidePhotos = [
   { src: `${BASE}images/Fotbar/fotbar cewe.png`, side: 'left' },
@@ -24,7 +25,7 @@ const porseniImages = [
   `${BASE}images/porseni/porseni-8.jpg`,
 ];
 
-const Home = ({ onVideoPlay }) => {
+const Home = ({ onVideoPlay, onSecretThree }) => {
   useEffect(() => {
     const handleBlur = () => {
       setTimeout(() => {
@@ -42,13 +43,14 @@ const Home = ({ onVideoPlay }) => {
   const [buffer, setBuffer] = useState('');
   const [showSecret, setShowSecret] = useState(false);
   const [showHeartAnim, setShowHeartAnim] = useState(false);
+  const [showCursiveAnim, setShowCursiveAnim] = useState(false);
   const [videoClicked, setVideoClicked] = useState(false);
 
   const handleKey = useCallback((e) => {
     // Ignore if user is typing in an actual input
     if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
 
-    const maxLen = Math.max(SECRET_WORD.length, SECRET_WORD_2.length);
+    const maxLen = Math.max(SECRET_WORD.length, SECRET_WORD_2.length, SECRET_WORD_3.length);
     const next = (buffer + e.key.toLowerCase()).slice(-maxLen);
     setBuffer(next);
 
@@ -59,6 +61,11 @@ const Home = ({ onVideoPlay }) => {
       setShowHeartAnim(true);
       setBuffer('');
       setTimeout(() => setShowHeartAnim(false), 4500); // Wait for animation to finish
+    } else if (next.endsWith(SECRET_WORD_3)) {
+      setShowCursiveAnim(true);
+      if (onSecretThree) onSecretThree();
+      setBuffer('');
+      setTimeout(() => setShowCursiveAnim(false), 5000);
     }
   }, [buffer]);
 
@@ -241,6 +248,15 @@ const Home = ({ onVideoPlay }) => {
               pathLength="100"
               d="M 12 21.23 L 20.84 12.39 A 5.5 5.5 0 0 0 13.06 4.61 L 12 5.67" 
             />
+          </svg>
+        </div>
+      )}
+
+      {/* Cursive Animation Overlay */}
+      {showCursiveAnim && (
+        <div className="cursive-anim-overlay">
+          <svg viewBox="0 0 500 200" className="animated-cursive">
+            <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" className="cursive-text">for sevia</text>
           </svg>
         </div>
       )}
