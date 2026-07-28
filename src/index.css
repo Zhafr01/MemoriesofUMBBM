@@ -1394,8 +1394,8 @@ img {
   fill: transparent;
   stroke: #ffffff;
   stroke-width: 0.1px;
-  stroke-dasharray: 300;
-  stroke-dashoffset: 300;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
   animation: 
     draw-text 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards,
     fill-text-white 1s ease forwards 1.5s;

@@ -243,12 +243,12 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
             <path 
               className="heart-line left" 
               pathLength="100"
-              d="M 12 21.23 L 3.16 12.39 A 5.5 5.5 0 0 1 10.94 4.61 L 12 5.67" 
+              d="M 12 21.23 L 3.16 12.39 A 5.5 5.5 0 0 1 10.94 4.61 L 12.2 5.87" 
             />
             <path 
               className="heart-line right" 
               pathLength="100"
-              d="M 12 21.23 L 20.84 12.39 A 5.5 5.5 0 0 0 13.06 4.61 L 12 5.67" 
+              d="M 12 21.23 L 20.84 12.39 A 5.5 5.5 0 0 0 13.06 4.61 L 11.8 5.87" 
             />
             <text x="12" y="11.5" textAnchor="middle" dominantBaseline="middle" className="cursive-text">for sevia</text>
           </svg>
