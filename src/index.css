@@ -1318,3 +1318,57 @@ img {
   border: 1px solid rgba(255,255,255,0.08);
   color: var(--text-muted);
 }
+
+/* ===== HEART ANIMATION OVERLAY ===== */
+.heart-anim-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: overlay-fade-out 1s ease forwards 3.5s;
+}
+
+@keyframes overlay-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.animated-heart {
+  width: 150px;
+  height: 150px;
+  overflow: visible;
+}
+
+.heart-line {
+  fill: transparent;
+  stroke: #ff69b4;
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: 
+    draw-heart 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    fill-heart 1s ease forwards 1.5s;
+}
+
+@keyframes draw-heart {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fill-heart {
+  to {
+    fill: #ff69b4;
+    stroke: transparent;
+    filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+  }
+}

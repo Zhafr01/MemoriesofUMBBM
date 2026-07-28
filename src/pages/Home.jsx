@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const BASE = import.meta.env.BASE_URL;
 
 const SECRET_WORD = 'sevia';
+const SECRET_WORD_2 = 'sephia';
 
 const sidePhotos = [
   { src: `${BASE}images/Fotbar/fotbar cewe.png`, side: 'left' },
@@ -37,21 +38,27 @@ const Home = ({ onVideoPlay }) => {
   }, [onVideoPlay]);
   const leftPhotos = sidePhotos.filter(p => p.side === 'left');
   const rightPhotos = sidePhotos.filter(p => p.side === 'right');
-
+  
   const [buffer, setBuffer] = useState('');
   const [showSecret, setShowSecret] = useState(false);
+  const [showHeartAnim, setShowHeartAnim] = useState(false);
   const [videoClicked, setVideoClicked] = useState(false);
 
   const handleKey = useCallback((e) => {
     // Ignore if user is typing in an actual input
     if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
 
-    const next = (buffer + e.key.toLowerCase()).slice(-SECRET_WORD.length);
+    const maxLen = Math.max(SECRET_WORD.length, SECRET_WORD_2.length);
+    const next = (buffer + e.key.toLowerCase()).slice(-maxLen);
     setBuffer(next);
 
-    if (next === SECRET_WORD) {
+    if (next.endsWith(SECRET_WORD)) {
       setShowSecret(true);
       setBuffer('');
+    } else if (next.endsWith(SECRET_WORD_2)) {
+      setShowHeartAnim(true);
+      setBuffer('');
+      setTimeout(() => setShowHeartAnim(false), 4500); // Wait for animation to finish
     }
   }, [buffer]);
 
@@ -219,6 +226,24 @@ const Home = ({ onVideoPlay }) => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Heart Animation Overlay */}
+      {showHeartAnim && (
+        <div className="heart-anim-overlay">
+          <svg viewBox="0 0 24 24" className="animated-heart">
+            <path 
+              className="heart-line left" 
+              pathLength="100"
+              d="M 12 21.23 L 3.16 12.39 A 5.5 5.5 0 0 1 10.94 4.61 L 12 5.67" 
+            />
+            <path 
+              className="heart-line right" 
+              pathLength="100"
+              d="M 12 21.23 L 20.84 12.39 A 5.5 5.5 0 0 0 13.06 4.61 L 12 5.67" 
+            />
+          </svg>
+        </div>
+      )}
     </div>
   );
 };
