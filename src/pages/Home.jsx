@@ -42,7 +42,6 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
   const [buffer, setBuffer] = useState('');
   const [showSecret, setShowSecret] = useState(false);
   const [showHeartAnim, setShowHeartAnim] = useState(false);
-  const [showCursiveAnim, setShowCursiveAnim] = useState(false);
   const [videoClicked, setVideoClicked] = useState(false);
 
   const handleKey = useCallback((e) => {
@@ -61,14 +60,10 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
       if (onChangeMusic) onChangeMusic();
       setBuffer('');
       
-      // Heart stays for 4.5s
+      // Animation stays for 7s before unmounting
       setTimeout(() => {
         setShowHeartAnim(false);
-        // Then start cursive text
-        setShowCursiveAnim(true);
-        // Cursive text stays for 5s
-        setTimeout(() => setShowCursiveAnim(false), 5000);
-      }, 4500);
+      }, 7000);
     }
   }, [buffer, onChangeMusic]);
 
@@ -237,7 +232,7 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
         )}
       </AnimatePresence>
 
-      {/* Heart Animation Overlay */}
+      {/* Combined Animation Overlay */}
       {showHeartAnim && (
         <div className="heart-anim-overlay">
           <svg viewBox="0 0 24 24" className="animated-heart">
@@ -251,15 +246,7 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
               pathLength="100"
               d="M 12 21.23 L 20.84 12.39 A 5.5 5.5 0 0 0 13.06 4.61 L 12 5.67" 
             />
-          </svg>
-        </div>
-      )}
-
-      {/* Cursive Animation Overlay */}
-      {showCursiveAnim && (
-        <div className="cursive-anim-overlay">
-          <svg viewBox="0 0 500 200" className="animated-cursive">
-            <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" className="cursive-text">for sevia</text>
+            <text x="12" y="11" textAnchor="middle" dominantBaseline="middle" className="cursive-text">for sevia</text>
           </svg>
         </div>
       )}

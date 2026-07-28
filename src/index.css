@@ -1330,7 +1330,7 @@ img {
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  animation: overlay-fade-out 1s ease forwards 3.5s;
+  animation: overlay-fade-out 1s ease forwards 6s;
 }
 
 @keyframes overlay-fade-out {
@@ -1376,37 +1376,17 @@ img {
   }
 }
 
-/* ===== CURSIVE ANIMATION OVERLAY ===== */
-.cursive-anim-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  animation: overlay-fade-out 1s ease forwards 4s;
-}
-
-.animated-cursive {
-  width: 90vw;
-  height: 50vh;
-  overflow: visible;
-}
-
 .cursive-text {
   font-family: 'Dancing Script', cursive;
-  font-size: 80px;
+  font-size: 5px;
   fill: transparent;
-  stroke: #ff69b4;
-  stroke-width: 1.5px;
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
+  stroke: #ffffff;
+  stroke-width: 0.1px;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
   animation: 
-    draw-text 3s cubic-bezier(0.4, 0, 0.2, 1) forwards,
-    fill-text 1s ease forwards 3s;
+    draw-text 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    fill-text-white 1s ease forwards 1.5s;
 }
 
 @keyframes draw-text {
@@ -1415,10 +1395,10 @@ img {
   }
 }
 
-@keyframes fill-text {
+@keyframes fill-text-white {
   to {
-    fill: #ff69b4;
-    stroke: #ff69b4;
-    filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+    fill: #ffffff;
+    stroke: #ffffff;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
   }
 }
