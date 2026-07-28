@@ -131,7 +131,7 @@ function AppContent() {
       {/* Main content */}
       <Navbar />
       <Routes>
-        <Route path="/" element={<Home onVideoPlay={pauseMusic} onSecretThree={changeToSempurna} />} />
+        <Route path="/" element={<Home onVideoPlay={pauseMusic} onChangeMusic={changeToSempurna} />} />
         <Route path="/:groupId" element={<GroupMenu />} />
         <Route path="/:groupId/proker" element={<ProkerGallery />} />
         <Route path="/:groupId/fun-moment" element={<FunMoments />} />

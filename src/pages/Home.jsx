@@ -5,7 +5,6 @@ const BASE = import.meta.env.BASE_URL;
 
 const SECRET_WORD = 'sevia';
 const SECRET_WORD_2 = 'sephia';
-const SECRET_WORD_3 = 'special';
 
 const sidePhotos = [
   { src: `${BASE}images/Fotbar/fotbar cewe.png`, side: 'left' },
@@ -25,7 +24,7 @@ const porseniImages = [
   `${BASE}images/porseni/porseni-8.jpg`,
 ];
 
-const Home = ({ onVideoPlay, onSecretThree }) => {
+const Home = ({ onVideoPlay, onChangeMusic }) => {
   useEffect(() => {
     const handleBlur = () => {
       setTimeout(() => {
@@ -50,7 +49,7 @@ const Home = ({ onVideoPlay, onSecretThree }) => {
     // Ignore if user is typing in an actual input
     if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
 
-    const maxLen = Math.max(SECRET_WORD.length, SECRET_WORD_2.length, SECRET_WORD_3.length);
+    const maxLen = Math.max(SECRET_WORD.length, SECRET_WORD_2.length);
     const next = (buffer + e.key.toLowerCase()).slice(-maxLen);
     setBuffer(next);
 
@@ -59,15 +58,19 @@ const Home = ({ onVideoPlay, onSecretThree }) => {
       setBuffer('');
     } else if (next.endsWith(SECRET_WORD_2)) {
       setShowHeartAnim(true);
+      if (onChangeMusic) onChangeMusic();
       setBuffer('');
-      setTimeout(() => setShowHeartAnim(false), 4500); // Wait for animation to finish
-    } else if (next.endsWith(SECRET_WORD_3)) {
-      setShowCursiveAnim(true);
-      if (onSecretThree) onSecretThree();
-      setBuffer('');
-      setTimeout(() => setShowCursiveAnim(false), 5000);
+      
+      // Heart stays for 4.5s
+      setTimeout(() => {
+        setShowHeartAnim(false);
+        // Then start cursive text
+        setShowCursiveAnim(true);
+        // Cursive text stays for 5s
+        setTimeout(() => setShowCursiveAnim(false), 5000);
+      }, 4500);
     }
-  }, [buffer]);
+  }, [buffer, onChangeMusic]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKey);
