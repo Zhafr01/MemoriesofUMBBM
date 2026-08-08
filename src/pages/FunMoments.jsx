@@ -86,7 +86,7 @@ const FunMoments = () => {
         })()}
 
         {/* Biodata Cards */}
-        <h2 className="members-title">Anggota Kami ({members.length} orang)</h2>
+        <h2 className="members-title">Anggota Kelompok ({members.length} orang)</h2>
         <div className="members-grid">
           {members.map((member, i) => (
             <BiodataCard

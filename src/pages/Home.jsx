@@ -38,7 +38,7 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
   }, [onVideoPlay]);
   const leftPhotos = sidePhotos.filter(p => p.side === 'left');
   const rightPhotos = sidePhotos.filter(p => p.side === 'right');
-  
+
   const [buffer, setBuffer] = useState('');
   const [showSecret, setShowSecret] = useState(false);
   const [showHeartAnim, setShowHeartAnim] = useState(false);
@@ -61,7 +61,7 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
       setShowHeartAnim(true);
       if (onChangeMusic) onChangeMusic();
       setBuffer('');
-      
+
       // Animation stays for 7s before unmounting
       setTimeout(() => {
         setShowHeartAnim(false);
@@ -132,10 +132,10 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
         transition={{ duration: 1 }}
       >
         <h2 className="section-title">✦ After Movie Keseluruhan</h2>
-        
+
         <div className="after-movie-container glass" style={{ position: 'relative' }}>
           {!videoClicked && (
-            <div 
+            <div
               style={{
                 position: 'absolute', inset: 0, zIndex: 10, cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -147,7 +147,7 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
               }}
             >
               <div style={{
-                background: 'rgba(255,255,255,0.2)', padding: '15px 30px', 
+                background: 'rgba(255,255,255,0.2)', padding: '15px 30px',
                 borderRadius: '30px', color: 'white', fontWeight: 'bold', backdropFilter: 'blur(10px)',
                 border: '1px solid rgba(255,255,255,0.3)', letterSpacing: '1px'
               }}>
@@ -155,8 +155,8 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
               </div>
             </div>
           )}
-          <iframe 
-            src="https://drive.google.com/file/d/17m9uoCM8UUf87PrdxQT7I1fRoi3itBQZ/preview" 
+          <iframe
+            src="https://drive.google.com/file/d/17m9uoCM8UUf87PrdxQT7I1fRoi3itBQZ/preview"
             allow="autoplay"
             allowFullScreen
           ></iframe>
@@ -314,19 +314,19 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
       {showHeartAnim && (
         <div className="heart-anim-overlay">
           <svg viewBox="0 0 24 24" className="animated-heart">
-            <path 
+            <path
               className="heart-full"
               d="M 12 21.23 L 3.16 12.39 A 5.5 5.5 0 0 1 10.94 4.61 L 12 5.67 L 13.06 4.61 A 5.5 5.5 0 0 1 20.84 12.39 Z"
             />
-            <path 
-              className="heart-line left" 
+            <path
+              className="heart-line left"
               pathLength="100"
-              d="M 12 21.23 L 3.16 12.39 A 5.5 5.5 0 0 1 10.94 4.61 L 12.2 5.87" 
+              d="M 12 21.23 L 3.16 12.39 A 5.5 5.5 0 0 1 10.94 4.61 L 12.2 5.87"
             />
-            <path 
-              className="heart-line right" 
+            <path
+              className="heart-line right"
               pathLength="100"
-              d="M 12 21.23 L 20.84 12.39 A 5.5 5.5 0 0 0 13.06 4.61 L 11.8 5.87" 
+              d="M 12 21.23 L 20.84 12.39 A 5.5 5.5 0 0 0 13.06 4.61 L 11.8 5.87"
             />
             <text x="12" y="10" textAnchor="middle" dominantBaseline="middle" className="cursive-text">for sevia</text>
           </svg>
