@@ -43,6 +43,8 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
   const [showSecret, setShowSecret] = useState(false);
   const [showHeartAnim, setShowHeartAnim] = useState(false);
   const [videoClicked, setVideoClicked] = useState(false);
+  const [video1Clicked, setVideo1Clicked] = useState(false);
+  const [video2Clicked, setVideo2Clicked] = useState(false);
 
   const handleKey = useCallback((e) => {
     // Ignore if user is typing in an actual input
@@ -160,14 +162,90 @@ const Home = ({ onVideoPlay, onChangeMusic }) => {
           ></iframe>
         </div>
 
-        <div className="coming-soon-container">
-          <div className="coming-soon-box glass">
-            <h3>After Movie Kelompok 1</h3>
-            <div className="coming-soon-badge">COMING SOON</div>
+        {/* Kelompok video - side by side, no class conflict */}
+        <div style={{ display: 'flex', flexDirection: 'row', gap: '20px', width: '100%', marginTop: '16px' }}>
+          {/* Kelompok 1 */}
+          <div style={{
+            flex: 1, minWidth: 0, borderRadius: '16px', overflow: 'hidden',
+            background: 'rgba(255,255,255,0.06)', backdropFilter: 'blur(16px)',
+            border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
+          }}>
+            <h3 style={{
+              padding: '14px 20px 10px', margin: 0, textAlign: 'center',
+              fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)'
+            }}>After Movie Kelompok 1</h3>
+            {/* Proper 16:9 container — iframe uses inset:0 to fill padding space */}
+            <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%' }}>
+              {!video1Clicked && (
+                <div
+                  style={{
+                    position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+                    zIndex: 10, cursor: 'pointer',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    background: 'rgba(0,0,0,0.5)'
+                  }}
+                  onClick={() => { setVideo1Clicked(true); if (onVideoPlay) onVideoPlay(); }}
+                >
+                  <div style={{
+                    background: 'rgba(255,255,255,0.18)', padding: '10px 24px',
+                    borderRadius: '30px', color: 'white', fontWeight: 'bold',
+                    backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)',
+                    letterSpacing: '1px', fontSize: '0.85rem'
+                  }}>▶ KLIK UNTUK AKSES VIDEO</div>
+                </div>
+              )}
+              <iframe
+                src="https://drive.google.com/file/d/1zdmOeiDgC3tV3UIB-OUNbVc6eZaDxG5o/preview"
+                allow="autoplay"
+                allowFullScreen
+                style={{
+                  position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+                  width: '100%', height: '100%', border: 'none', display: 'block'
+                }}
+              />
+            </div>
           </div>
-          <div className="coming-soon-box glass">
-            <h3>After Movie Kelompok 2</h3>
-            <div className="coming-soon-badge">COMING SOON</div>
+
+          {/* Kelompok 2 */}
+          <div style={{
+            flex: 1, minWidth: 0, borderRadius: '16px', overflow: 'hidden',
+            background: 'rgba(255,255,255,0.06)', backdropFilter: 'blur(16px)',
+            border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
+          }}>
+            <h3 style={{
+              padding: '14px 20px 10px', margin: 0, textAlign: 'center',
+              fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)'
+            }}>After Movie Kelompok 2</h3>
+            {/* Proper 16:9 container */}
+            <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%' }}>
+              {!video2Clicked && (
+                <div
+                  style={{
+                    position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+                    zIndex: 10, cursor: 'pointer',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    background: 'rgba(0,0,0,0.5)'
+                  }}
+                  onClick={() => { setVideo2Clicked(true); if (onVideoPlay) onVideoPlay(); }}
+                >
+                  <div style={{
+                    background: 'rgba(255,255,255,0.18)', padding: '10px 24px',
+                    borderRadius: '30px', color: 'white', fontWeight: 'bold',
+                    backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)',
+                    letterSpacing: '1px', fontSize: '0.85rem'
+                  }}>▶ KLIK UNTUK AKSES VIDEO</div>
+                </div>
+              )}
+              <iframe
+                src="https://drive.google.com/file/d/1bpRh8TqWpvxU82wizkz-w7irml6kuZYx/preview"
+                allow="autoplay"
+                allowFullScreen
+                style={{
+                  position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+                  width: '100%', height: '100%', border: 'none', display: 'block'
+                }}
+              />
+            </div>
           </div>
         </div>
       </motion.div>
